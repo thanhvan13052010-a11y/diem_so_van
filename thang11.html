@@ -6,52 +6,209 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bảng theo dõi cộng trừ</title>
   <style>
-    :root {
-      --line: #222;
-      --header: #e8edf3;
-      --plus: #eaf3e4;
-      --minus: #f5dddd;
-      --empty: #eeeeee;
-      --text: #202124;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 28px;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text); background: #f5f6f8;
-    }
-    .container { max-width: 1100px; margin: auto; }
-    h1 { margin: 0 0 8px; font-size: 24px; }
-    .note { color: #5f6368; margin: 0 0 18px; font-size: 14px; }
-    .toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      align-items: center; justify-content: space-between; margin-bottom: 12px;
-    }
-    input[type="search"] {
-      min-width: 220px; padding: 10px 12px; border: 1px solid #c7cbd1;
-      border-radius: 8px; font-size: 14px;
-    }
-    .table-wrap {
-      overflow: auto; background: white; border: 1px solid #c8cdd3;
-      border-radius: 10px; box-shadow: 0 2px 8px #0000000a;
-    }
-    table { border-collapse: collapse; width: 100%; min-width: 650px; }
-    th, td { border: 1px solid var(--line); padding: 8px 10px; }
-    th { background: var(--header); text-align: center; position: sticky; top: 0; z-index: 1; }
-    td.stt { width: 58px; text-align: center; }
-    td.name { min-width: 250px; }
-    td.score { text-align: center; min-width: 85px; font-variant-numeric: tabular-nums; }
-    td.plus { background: var(--plus); color: #16803b; font-weight: 600; }
-    td.minus { background: var(--minus); color: #bd2424; font-weight: 600; }
-    td.empty { background: var(--empty); }
-    tr.unlisted td { background: #d2d2d2; }
-    .footer { margin-top: 10px; color: #60656d; font-size: 13px; }
-    @media print {
-      body { padding: 0; background: white; }
-      .toolbar, .note { display: none; }
-      .table-wrap { border: 0; box-shadow: none; overflow: visible; }
-      th { position: static; }
-    }
+    
+:root {
+  --line: #222;
+  --header: #e8edf3;
+  --plus: #eaf3e4;
+  --minus: #f5dddd;
+  --empty: #eeeeee;
+  --text: #202124;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: clamp(13px, 1vw, 16px);
+}
+
+body {
+  margin: 0;
+  padding: clamp(10px, 3vw, 28px);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: #f5f6f8;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(19px, 2.2vw, 28px);
+}
+
+.note {
+  color: #5f6368;
+  margin: 0 0 18px;
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+input[type="search"] {
+  width: min(100%, 380px);
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #c7cbd1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #c8cdd3;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0000000a;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: clamp(5px, 0.8vw, 10px);
+  font-size: clamp(12px, 1vw, 15px);
+}
+
+th {
+  background: var(--header);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+td.stt {
+  width: 6%;
+  text-align: center;
+}
+
+td.name {
+  width: 40%;
+  min-width: 120px;
+  overflow-wrap: anywhere;
+}
+
+td.score {
+  text-align: center;
+  min-width: 45px;
+  font-variant-numeric: tabular-nums;
+}
+
+td.plus {
+  background: var(--plus);
+  color: #16803b;
+  font-weight: 600;
+}
+
+td.minus {
+  background: var(--minus);
+  color: #bd2424;
+  font-weight: 600;
+}
+
+td.empty {
+  background: var(--empty);
+}
+
+tr.unlisted td {
+  background: #d2d2d2;
+}
+
+.footer {
+  margin-top: 10px;
+  color: #60656d;
+  font-size: clamp(11px, 0.9vw, 13px);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  body {
+    padding: 14px;
+  }
+
+  table {
+    min-width: 580px;
+  }
+
+  td, th {
+    padding: 7px 6px;
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 480px) {
+  body {
+    padding: 9px;
+  }
+
+  h1 {
+    font-size: 19px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  input[type="search"] {
+    width: 100%;
+  }
+
+  table {
+    min-width: 560px;
+  }
+
+  th, td {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+
+  .table-wrap {
+    border-radius: 7px;
+  }
+}
+
+/* In */
+@media print {
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  .toolbar, .note {
+    display: none;
+  }
+
+  .table-wrap {
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  th {
+    position: static;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -87,9 +244,9 @@
       { stt: 3, name: "Hồ Văn Hoàng Anh", scores: { cong: 2, tru: null } },
       
       { stt: 4, name: "Vũ Văn Bắc", scores: { cong: 2, tru: null } },
-      { stt: 5, name: "Đặng Hồng Lan Chi", scores: { cong: 5.5, tru: null,kiemtra:null } },
+      { stt: 5, name: "Đặng Hồng Lan Chi", scores: { cong: 5, tru: null,kiemtra:null } },
       { stt: 6, name: "Mai Thanh Dễ", scores: { cong: 1, tru: null } },
-      { stt: 7, name: "Nguyễn Thị Thùy Diệu", scores: { cong: 5, tru: null } },
+      { stt: 7, name: "Nguyễn Thị Thùy Diệu", scores: { cong: 4.5, tru: null } },
       { stt: 8, name: "Nguyễn Phan Minh Đức", scores: { cong: null, tru: null } },
       { stt: 9, name: "Lê Ngọc Hân", scores: { cong: 5, tru: null } },
       { stt: 10, name: "Trần Ngọc Hân", scores: { cong: 2, tru: null } },
